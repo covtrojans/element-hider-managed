@@ -19,6 +19,20 @@
         "title": "Element Query"
       }
     },
+    "hardBlockQuery": {
+      "title": "Hard Block Query",
+      "description": "If an element matches this query, the entire site is blocked",
+      "type": "string"
+    },
+    "hardBlockBypassUrls": {
+      "title": "Hard Block Bypass URLs",
+      "description": "URLs where the hard block is ignored",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "title": "Hard Block URL"
+      }
+    },
     "allUrlsQuery": {
       "title": "All URLs Elements",
       "description": "The query ran on all URLs",

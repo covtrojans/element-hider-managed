@@ -91,8 +91,33 @@ Here is an example of using the allUrlsQuery property.
 }
 ```
 
+### Hard Block Query
+The Hard Block Query property is similiar to the All URLs Query. The difference is that when the extension finds an element matching the Hard Block Query, the entire website is blocked. This is mainly used to prevent proxy sites that use the same HTML code. You would need to find a unique element that proxy sites share, but do your best to ensure the query won't trigger false positives. Here is an example of blocking an element that pulls data from cdn.jsdelivr.net (a common site meant for sharing open-source code)
+```
+{
+	"hardBlockQuery": {
+		"Value": [
+			"script[src*='cdn.jsdelivr.net']"
+		]
+	}
+}
+```
+
+#### Hard Block Query Bypass
+If there ever is a false positive, you can use the Hard Block Bypass URLs property to list URLs where you don't want the query to run. Here is an example:
+```
+{
+	"hardBlockBypassUrls": {
+		"Value": [
+			"mygreatlearning.com"
+		]
+	}
+}
+```
+
 ## Update Log
 
 - 1.0: First release! Yay!
 - 2.0: Added the ability to run a query on all websites using the "allUrlsQuery" property.
 -- 2.1: Fixed an issue where the All URLs script was initiating the observer before the HTML document was initiated.
+-- 2.2: Added the Hard Block Query and Bypass URLs properties.
