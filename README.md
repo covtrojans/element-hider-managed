@@ -119,5 +119,5 @@ If there ever is a false positive, you can use the Hard Block Bypass URLs proper
 
 - 1.0: First release! Yay!
 - 2.0: Added the ability to run a query on all websites using the "allUrlsQuery" property.
--- 2.1: Fixed an issue where the All URLs script was initiating the observer before the HTML document was initiated.
--- 2.2: Added the Hard Block Query and Bypass URLs properties.
+	- 2.1: Fixed an issue where the All URLs script was initiating the observer before the HTML document was initiated.
+	- 2.2: Added the Hard Block Query and Bypass URLs properties.
