@@ -33,6 +33,11 @@
         "title": "Hard Block URL"
       }
     },
+    "websiteRequestForm": {
+      "title": "Website Request Form",
+      "description": "A Google Form the student can submit to request access to a website.",
+      "type": "string"
+    },
     "allUrlsQuery": {
       "title": "All URLs Elements",
       "description": "The query ran on all URLs",

@@ -4,9 +4,18 @@ body {
     text-align: center;
 }
 
-.copybox {
-    background-color: #2D3034;
-    border: 2px white solid;
-    display: inline-block;
-    padding: 10px;
+.button {
+    font: bold 18px Arial;
+    text-decoration: none;
+    background-color: #000000;
+    color: #c4b06f;
+    padding: 2px 6px 2px 6px;
+    border-top: 1px solid #ddcc93;
+    border-right: 1px solid #c4b06f;
+    border-bottom: 1px solid #c4b06f;
+    border-left: 1px solid #ddcc93;
+}
+
+.silly_gif {
+    height: 200px;
 }
