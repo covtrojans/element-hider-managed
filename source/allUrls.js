@@ -28,7 +28,6 @@ async function hardBlock() {
             }
         }
     }
-    
 
     // Search iframes
     const iframes = document.getElementsByTagName("iframe");
@@ -37,8 +36,8 @@ async function hardBlock() {
         for (let i = 0; i < iframes.length; i++) {
             var elements = iframes[i].contentWindow.document.querySelectorAll(query);
             if (elements.length > 0) {
-                sendToBlockPage();
-                //break;
+                chrome.runtime.sendMessage({blockThis: true});
+                return;
             }
         }
     }
@@ -47,30 +46,8 @@ async function hardBlock() {
     var elements = document.querySelectorAll(query);
 
     if (elements.length > 0) {
-        sendToBlockPage();
-        //break
+        chrome.runtime.sendMessage({blockThis: true});
     }
-}
-
-function sendToBlockPage() {
-	console.log("Sending to Block Page");
-	// Save troubleshooting data to be used by the blocked page
-	chrome.storage.local.set({ blockedUrl: window.location.href });
-
-	// Redirect to the blocked page
-	var url = chrome.runtime.getURL("blocked.html");
-
-	if (typeof chrome.notifications != 'undefined') {
-        const messageOpts = {
-            type: "basic",
-            title: "Proxy Detected!",
-            message: "Looks like there might be a proxy here."
-        }
-		chrome.notifications.create("ProxyNotification", messageOpts);
-	}
-
-	window.close();
-    window.open(url);
 }
 
 // Run immediately in case it's already there
@@ -83,7 +60,7 @@ const observer = new MutationObserver((mutations) => {
     hardBlock();
 });
 
-// Start the observer
+// Start the observer after 1000 milliseconds
 setTimeout(() => {
     observer.observe(document.body, {
         childList: true,
